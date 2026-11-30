@@ -53,7 +53,7 @@ const CreateInterviewReport = () => {
 
     // }
     return (
-        <main className="create-interview-report-page min-h-screen w-full flex flex-col justify-center items-center bg-black relative overflow-x-hidden pt-[max(70px,6.5vw)] pb-[30px]">
+        <main className="create-interview-report-page min-h-screen w-full flex flex-col justify-center items-center bg-black relative overflow-x-hidden pt-[max(70px,6.5vw)] pb-[30px] mt-[60px]">
 
             {/* Background */}
             <div className="background fixed inset-0 pointer-events-none">

@@ -8,7 +8,7 @@ const InterviewReportBackground = () => {
     const [screenWidth, setScreenWidth] = useState({
         tileSize: 0,
         rowCount: 0,
-        gap: 3,
+        gap: 1,
     });
 
     const { tileSize, rowCount, gap } = screenWidth;
@@ -122,7 +122,7 @@ const InterviewReportBackground = () => {
             const width = window.innerWidth;
             const height = window.innerHeight;
 
-            const currentGap = width <= 500 ? 2 : 3;
+            const currentGap = width <= 500 ? 1 : 1;
 
             const size = (width - (columns - 1) * currentGap) / columns;
 
@@ -161,7 +161,7 @@ const InterviewReportBackground = () => {
                 {Array.from({ length: tileCount }, (_, i) => (
                     <div
                         key={i}
-                        className="tile bg-[#0e0c11]"
+                        className="tile bg-[#0e0c11e1]"
                     />
                 ))}
             </div>
