@@ -17,6 +17,7 @@ import {
 import InterviewReportBackground from "../components/InterviewReportBackground";
 import { useInterview } from "../hooks/useInterview";
 import { useNavigate, useParams } from "react-router";
+import NavBar from "../../auth/components/NavBar";
 
 // ==========================================
 // REUSABLE COMPONENTS
@@ -201,11 +202,13 @@ const InterviewReport = () => {
     return (
         <>
 
-        <main className="min-h-screen w-full flex justify-center items-center bg-black relative overflow-x-hidden py-6 px-3 sm:px-5 md:py-10">
+        <main className="create-interview-report-page min-h-screen w-full flex flex-col justify-center items-center bg-black relative overflow-x-hidden pt-[max(70px,6.5vw)] p-[30px] mt-[60px]">
             {/* Background */}
             <div className="background fixed inset-0 pointer-events-none">
                 <InterviewReportBackground />
             </div>
+
+            <NavBar />
 
             <div className="max-w-[1200px] mx-auto space-y-8 z-30">
                 <header className="bg-[#00000083] backdrop-blur-[10px] flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-t border-[#493352] rounded-[10px] p-4 pb-6">

@@ -7,10 +7,11 @@ import { Sparkles, Code2, ArrowRight, CheckCircle2 } from "lucide-react";
 
 const Home = () => {
     return (
-        <main className="relative flex min-h-screen w-full flex-col items-center overflow-hidden bg-[#1B1B1B] text-white">
+        <main className="relative flex min-h-screen w-full flex-col items-center overflow-hidden bg-[#1B1B1B] text-white ">
             <div className="background pointer-events-none fixed inset-0 z-0">
                 <InterviewReportBackground />
             </div>
+            
             <NavBar />
 
             <div className="relative z-10 flex w-full max-w-[1200px] flex-col px-5 pb-16 pt-32 sm:px-8 md:pt-36 lg:px-10">
@@ -36,7 +37,7 @@ const Home = () => {
                             <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                         </Link>
                         <Link
-                            to="/resume"
+                            to="/build-resume"
                             className="group flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-[#17171D]/90 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#D552A3]/50 hover:bg-[#24202A] sm:w-auto"
                         >
                             <Code2 size={17} className="text-[#FF6082]" />
@@ -157,7 +158,7 @@ const Home = () => {
 
                             <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-8">
                                 <Link
-                                    to="/resume"
+                                    to="/build-resume"
                                     className="group flex items-center gap-2 rounded-full bg-[#29262F] px-4 py-2 text-xs font-semibold text-white transition-all duration-300 hover:bg-[#A52BF0]"
                                 >
                                     Open Build Resume

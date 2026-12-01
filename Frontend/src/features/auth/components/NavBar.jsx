@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useAuth } from "../hooks/useAuth";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import { CircleUserRound, Menu, X, Home, Sparkles, FileUser, LogOut, LogIn } from "lucide-react";
 
 const NavBar = () => {
@@ -45,12 +45,21 @@ const NavBar = () => {
                         {user ? (
                             <>
                                 {navLinks.map(({ name, path, icon: Icon }) => (
-                                    <Link key={name} to={path} className={navButton}
-                                    >
-                                        <div className="border-bg h-full w-0 absolute top-0 right-0 border-b-1 border-[#bf57ff] group-hover:left-0 group-hover:w-full transition-all duration-250 ease-in-out"></div>
-                                        <Icon size={19} />
-                                        {name}
-                                    </Link>
+                                     <NavLink key={name} to={path} end={path === "/"} className={({ isActive }) => `${navButton} ${isActive ? "text-[#bf57ff]" : ""}`}>
+                                        {({ isActive }) => (
+                                            <>
+                                                <div
+                                                    className={`border-bg absolute h-full top-0 right-0 border-b-1 border-[#bf57ff] transition-all duration-250 ease-in-out ${
+                                                        isActive
+                                                            ? "left-0 w-full"
+                                                            : "w-0 group-hover:left-0 group-hover:w-full"
+                                                    }`}
+                                                />
+                                                <Icon size={19} />
+                                                {name}
+                                            </>
+                                        )}
+                                    </NavLink>
                                 ))}
 
                                 <div className="user-acc flex items-center justify-center gap-2 px-4 bg-white rounded-full py-2 text-sm sm:text-base font-medium text-[#222222] whitespace-nowrap relative">
@@ -69,15 +78,27 @@ const NavBar = () => {
                             </>
                         ) : (
                             <>
-                                <Link to="/" className={navButton}>
-                                    <Home size={19} />
-                                    Home
-                                </Link>
+                                <NavLink to="/" className={({ isActive }) => `${navButton} ${isActive ? "text-[#bf57ff]" : ""}`}>
+                                    {({ isActive }) => (
+                                        <>
+                                            <div
+                                                className={`border-bg absolute h-full top-0 right-0 border-b-1 border-[#bf57ff] transition-all duration-250 ease-in-out ${
+                                                    isActive
+                                                        ? "left-0 w-full"
+                                                        : "w-0 group-hover:left-0 group-hover:w-full"
+                                                }`}
+                                            />
+                                            <Home size={19} />
+                                            Home
+                                        </>
+                                    )}
+                                </NavLink>
 
-                                <Link to="/login" className={navButton}>
+                                <NavLink to="/login" className={navButton}>
+                                    <div className="border-bg h-full w-0 absolute top-0 right-0 border-b-1 border-[#bf57ff] group-hover:left-0 group-hover:w-full transition-all duration-250 ease-in-out"></div>
                                     <LogIn size={19} />
                                     Login
-                                </Link>
+                                </NavLink>
                             </>
                         )}
                     </div>
@@ -98,36 +119,34 @@ const NavBar = () => {
                             {user ? (
                                 <>
                                     {navLinks.map(({ name, path, icon: Icon }) => (
-                                        <Link key={name} to={path} onClick={closeMenu} className={navButton}
-                                        >
-                                            <Icon size={19} />
-                                            {name}
-                                        </Link>
+                                        <NavLink key={name} to={path} end={path === "/"} onClick={closeMenu} className={({ isActive }) => `${navButton} ${isActive ? "text-[#bf57ff]" : ""}`}>
+                                            {({ isActive }) => (
+                                                <>
+                                                    <div className={`border-bg h-full absolute top-0 right-0 border-b-1 border-[#bf57ff] transition-all duration-250 ease-in-out ${isActive ? "left-0 w-full" : "w-0 group-hover:left-0 group-hover:w-full"}`}/>
+                                                    <Icon size={19} />
+                                                    {name}
+                                                </>
+                                            )}
+                                        </NavLink>
                                     ))}
 
                                     <div className="user-acc flex items-center justify-center gap-2 px-4 bg-white rounded-full py-2 text-sm sm:text-base font-medium text-[#222222] whitespace-nowrap relative">
                                         <CircleUserRound size={24} />
-                                        <span className="max-w-[180px] truncate font-medium">
-                                            {user.username}
-                                        </span>
+                                        <span className="max-w-[180px] truncate font-medium">{user.username}</span>
                                     </div>
-
-                                    <button onClick={handleLogout} className={navButton}
-                                    >
+                                    <button onClick={handleLogout} className={navButton}>
+                                        <div className="border-bg h-full w-0 absolute top-0 right-0 border-b-1 border-[#bf57ff] group-hover:left-0 group-hover:w-full transition-all duration-250 ease-in-out"></div>
                                         <LogOut size={19} />
                                         Logout
                                     </button>
                                 </>
                             ) : (
                                 <>
-                                    <Link to="/" onClick={closeMenu} className={navButton}
-                                    >
+                                    <Link to="/" onClick={closeMenu} className={navButton}>
                                         <Home size={19} />
                                         Home
                                     </Link>
-
-                                    <Link to="/login" onClick={closeMenu} className={navButton}
-                                    >
+                                    <Link to="/login" onClick={closeMenu} className={navButton}>
                                         <LogIn size={19} />
                                         Login
                                     </Link>
