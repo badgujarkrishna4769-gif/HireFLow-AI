@@ -49,9 +49,6 @@ const CreateInterviewReport = () => {
         navigate(`/interview-report/${data._id}`);
     }
     
-    // const handleReportRoute = async()=> {
-
-    // }
     return (
         <main className="create-interview-report-page min-h-screen w-full flex flex-col justify-center items-center bg-black relative overflow-x-hidden pt-[max(70px,6.5vw)] pb-[30px] mt-[60px]">
 

@@ -5,6 +5,7 @@ import { Protected } from "./features/auth/components/Protected";
 import CreateInterviewReport from "./features/interview/pages/CreateInterviewReport";
 import InterviewReport from "./features/interview/pages/InterviewReport";
 import Home from "./features/auth/pages/Home";
+import BuildResume from "./features/interview/pages/BuildResume";
 
 export const router = createBrowserRouter([
     {
@@ -15,6 +16,10 @@ export const router = createBrowserRouter([
         path: "/interview-report",
         element: <Protected ><CreateInterviewReport /></Protected>
         // element: <CreateInterviewReport />
+    },
+    {
+        path: "/build-resume",
+        element: <Protected ><BuildResume /></Protected>
     },
     {
         path: "/",

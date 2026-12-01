@@ -14,7 +14,7 @@ const NavBar = () => {
     const navLinks = [
         { name: "Home", path: "/", icon: Home },
         { name: "Gen Report", path: "/interview-report", icon: Sparkles },
-        { name: "Build Resume", path: "/resume", icon: FileUser },
+        { name: "Build Resume", path: "/build-resume", icon: FileUser },
     ];
 
     useEffect(() => {
