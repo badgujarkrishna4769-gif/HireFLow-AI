@@ -57,7 +57,7 @@ const BuildResume = ()=> {
                     </div>
                 </div>
 
-                <div className="flex min-w-0 w-full flex-col rounded-2xl border border-white/[0.08] bg-[#41414141] backdrop-blur-[5px] p-5 sm:p-7 lg:w-[62%] lg:p-6">
+                <div className="flex min-h-0 h-[540px] w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#41414141] p-5 backdrop-blur-[5px] sm:p-7 lg:w-[62%] lg:p-6">
                     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h2 className="text-xl font-semibold sm:text-2xl">Your Interview Reports</h2>
@@ -65,7 +65,7 @@ const BuildResume = ()=> {
                         </div>
                         <span className="rounded-full bg-white/[0.06] px-3 py-1.5 text-xs text-[#C7C3D4]">{reports?.length || 0} saved</span>
                     </div>
-                    <div className="flex flex-col gap-4">
+                    <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pr-2 custom-scrollbar">
                         {loading ? (
                             <div className="flex min-h-[250px] flex-col items-center justify-center gap-3 text-[#A7A7A7]">
                                 <LoaderCircle size={30} className="animate-spin text-[#D552A3]" />
@@ -75,10 +75,7 @@ const BuildResume = ()=> {
                             </div>
                         ) : reports?.length > 0 ? (
                             reports.map((report) => (
-                                <div
-                                    key={report._id}
-                                    className="rounded-xl border border-[#B33CFF]/20 bg-[#500071] p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(165,43,240,0.15)] sm:p-5"
-                                >
+                                <div key={report._id} className="rounded-xl border border-[#B33CFF]/20 bg-[#500071] p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(165,43,240,0.15)] sm:p-5">
                                     <div className="flex items-start justify-between gap-3">
                                         <h3 className="min-w-0 text-[1.2rem] font-semibold leading-5 text-white sm:text-[1.6rem]">{report.title || "Interview Report"}</h3>
                                         <FileText size={17} className="shrink-0 text-white/80"/>
@@ -102,10 +99,7 @@ const BuildResume = ()=> {
                                             Saved interview report
                                         </span>
 
-                                        <button
-                                            onClick={() => handleBuildResume(report._id)}
-                                            className="group flex items-center gap-2 rounded-lg bg-[#e92e6d] px-4 py-2.5 text-[0.9rem] font-semibold text-white transition-all duration-200 hover:bg-[#e2034d] hover:shadow-[0_2px_15px_#e7618e]"
-                                        >
+                                        <button onClick={() => handleBuildResume(report._id)} className="group flex items-center gap-2 rounded-lg bg-[#e92e6d] px-4 py-2.5 text-[0.9rem] font-semibold text-white transition-all duration-200 hover:bg-[#e2034d] hover:shadow-[0_2px_15px_#e7618e]" >
                                             <FileText size={20} />
                                             Build Resume
                                             <ArrowRight size={20} className="transition-transform duration-200 group-hover:translate-x-1"/>
@@ -127,10 +121,7 @@ const BuildResume = ()=> {
                                     so you can build tailored resumes.
                                 </p>
 
-                                <Link
-                                    to="/interview-report"
-                                    className="mt-5 flex items-center gap-2 rounded-full bg-[#A52BF0] px-5 py-2.5 text-xs font-semibold text-white transition-all hover:bg-[#B33CFF]"
-                                >
+                                <Link to="/interview-report" className="mt-5 flex items-center gap-2 rounded-full bg-[#A52BF0] px-5 py-2.5 text-xs font-semibold text-white transition-all hover:bg-[#B33CFF]" >
                                     Generate Report
                                     <ArrowRight size={14} />
                                 </Link>

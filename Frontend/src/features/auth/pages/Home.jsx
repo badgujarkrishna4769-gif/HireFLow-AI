@@ -52,9 +52,6 @@ const Home = () => {
                         <h2 className="text-lg font-semibold tracking-tight sm:text-xl">
                             Two focused tools, one shared context
                         </h2>
-                        <span className="font-mono text-[10px] tracking-wider text-[#FF6082]">
-                            JD + Self Bio + Resume
-                        </span>
                     </div>
 
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
