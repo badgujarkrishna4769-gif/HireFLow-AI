@@ -2,16 +2,57 @@ const mongoose = require("mongoose");
 
 const interviewReportModel = require("../models/interviewReport.model");
 const {generateLatexResume} = require("../services/ai.service")
+const resumeCodeModel = require("../models/resume.model");
+
+async function getResumeStatusController(req, res) {
+    try {
+        const { interviewId } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(interviewId)) {
+            return res.status(400).json({
+                message: "Invalid interview report ID."
+            });
+        }
+
+        const interviewReport = await interviewReportModel.findOne({
+            _id: interviewId,
+            user: req.user.id
+        }).select("_id");
+
+        if (!interviewReport) {
+            return res.status(404).json({
+                message: "Interview report not found."
+            });
+        }
+
+        const resume = await resumeCodeModel.findOne({
+            user_id: req.user.id,
+            interview_report_id: interviewId
+        }).select("_id updatedAt");
+
+        return res.status(200).json({
+            hasResume: !!resume,
+            resumeUpdatedAt: resume?.updatedAt || null
+        });
+
+    } catch (error) {
+        console.error("Error checking resume:", error);
+
+        return res.status(500).json({
+            message: "Unable to check resume status."
+        });
+    }
+}
 
 async function generateResumeController(req, res) {
     try {
         const { interviewId } = req.params;
 
-        // if (!mongoose.Types.ObjectId.isValid(interviewId)) {
-        //     return res.status(400).json({
-        //         message: "Invalid interview report ID."
-        //     });
-        // }
+        if (!mongoose.Types.ObjectId.isValid(interviewId)) {
+            return res.status(400).json({
+                message: "Invalid interview report ID."
+            });
+        }
 
         const interviewReport = await interviewReportModel.findOne({
             _id: interviewId,
@@ -30,9 +71,23 @@ async function generateResumeController(req, res) {
             jobDescription: interviewReport.jobDescription
         });
 
+        const savedResume = await resumeCodeModel.findOneAndUpdate({
+                user_id: req.user.id,
+                interview_report_id: interviewId
+            }, 
+            { $set: { latexCode } },
+            {
+                new: true,
+                upsert: true,
+                runValidators: true,
+                setDefaultsOnInsert: true
+            }
+        );
+
         return res.status(200).json({
-            message: "LaTeX resume generated successfully.",
-            latexCode
+            message: "Resume generated and saved successfully.",
+            resumeId: savedResume._id,
+            latexCode: savedResume.latexCode
         });
 
     } catch (error) {
@@ -44,4 +99,4 @@ async function generateResumeController(req, res) {
     }
 }
 
-module.exports = {generateResumeController};
+module.exports = {getResumeStatusController,  generateResumeController};

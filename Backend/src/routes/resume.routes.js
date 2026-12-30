@@ -11,4 +11,8 @@ const resumeRouter = express.Router();
  */
 resumeRouter.post("/generate/:interviewId", authMiddleware.authUser, resumeController.generateResumeController);
 
+
+resumeRouter.get("/:interviewId", authMiddleware.authUser, resumeController.getResumeStatusController);
+
+
 module.exports = resumeRouter;
