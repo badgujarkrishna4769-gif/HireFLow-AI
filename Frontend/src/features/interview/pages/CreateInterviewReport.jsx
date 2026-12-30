@@ -59,7 +59,7 @@ const CreateInterviewReport = () => {
 
             <NavBar />
             {/* Main Container */}
-            <div className="relative bg-[#21183291] backdrop-blur-[8px] w-full max-w-[1000px] min-w-0 border border-[#D552A3] rounded-xl sm:rounded-2xl flex flex-col z-30 py-6 px-4 sm:py-8 sm:px-6 md:px-8">
+            <div className="relative bg-[#2118325a] backdrop-blur-[8px] w-full max-w-[1000px] min-w-0 border border-[#D552A3] rounded-xl sm:rounded-2xl flex flex-col z-30 py-6 px-4 sm:py-8 sm:px-6 md:px-8">
 
                 <div className="heading w-full self-center flex flex-col items-center mb-7 sm:mb-9 pb-5 border-b border-b-[#7F5D99]">
 
@@ -256,7 +256,7 @@ const CreateInterviewReport = () => {
 
             {
                 reports.length > 0 && (
-                    <div className="generated-reports relative bg-[#21183291] backdrop-blur-[8px] flex flex-col gap-[1rem] w-full max-w-[1000px] min-w-0 border border-[#D552A3] rounded-xl sm:rounded-2xl z-30 mt-[20px] p-[2rem]">
+                    <div className="generated-reports relative bg-[#2118325a] backdrop-blur-[8px] flex flex-col gap-[1rem] w-full max-w-[1000px] min-w-0 border border-[#D552A3] rounded-xl sm:rounded-2xl z-30 mt-[20px] p-[2rem]">
                         <h1 className="generated-report-heading flex items-center gap-[1rem] text-[1.3rem] leading-tight border-b border-[#7F5D99] pb-[1rem] shrink-0">
                             <FileText />
                             Previously generated reports.

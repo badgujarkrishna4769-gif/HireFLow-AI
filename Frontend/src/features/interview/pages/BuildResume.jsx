@@ -22,7 +22,7 @@ const BuildResume = ()=> {
             <NavBar />
 
             <section className="relative z-10 mx-auto flex w-full max-w-[1250px] flex-1 flex-col gap-6 px-5 pb-12 pt-32 sm:px-8 md:pt-36 lg:flex-row lg:items-stretch lg:px-10">
-                <div className="flex w-full flex-col rounded-2xl border border-white/[0.08] bg-[#41414141] backdrop-blur-[5px] p-5 sm:p-7 lg:w-[38%] lg:p-6">
+                <div className="flex w-full flex-col rounded-2xl border border-white/[0.08] bg-[#2118325a] backdrop-blur-[5px] p-5 sm:p-7 lg:w-[38%] lg:p-6">
                     <div className="mb-5 flex items-center justify-between gap-3">
                         <span className="flex items-center gap-2 rounded-full bg-[#A52BF0]/10 px-3 py-1.5 text-xs font-medium text-[#D58AFF]">
                             <Code2 size={14} />
@@ -57,7 +57,7 @@ const BuildResume = ()=> {
                     </div>
                 </div>
 
-                <div className="flex min-h-0 h-[540px] w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#41414141] p-5 backdrop-blur-[5px] sm:p-7 lg:w-[62%] lg:p-6">
+                <div className="flex min-h-0 h-[540px] w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#2118325a] p-5 backdrop-blur-[5px] sm:p-7 lg:w-[62%] lg:p-6">
                     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h2 className="text-xl font-semibold sm:text-2xl">Your Interview Reports</h2>
