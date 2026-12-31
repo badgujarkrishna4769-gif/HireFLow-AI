@@ -1,0 +1,3 @@
+FROM kjarosh/latex:2025.1-medium
+
+RUN tlmgr install geometry hyperref enumitem titlesec xcolor

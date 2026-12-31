@@ -11,7 +11,18 @@ const resumeRouter = express.Router();
  */
 resumeRouter.post("/generate/:interviewId", authMiddleware.authUser, resumeController.generateResumeController);
 
+/**
+ * @route POST /api/resume/compile-old/:interviewId
+ * @description Compile the previously generated LaTeX resume
+ * @access Private
+ */
+resumeRouter.post("/compile-old/:interviewId", authMiddleware.authUser, resumeController.compileOldResumeController);
 
+/**
+ * @route GET /api/resume/:interviewId
+ * @description Get the generated resume of corresponding interview report
+ * @access Private
+ */
 resumeRouter.get("/:interviewId", authMiddleware.authUser, resumeController.getResumeStatusController);
 
 
