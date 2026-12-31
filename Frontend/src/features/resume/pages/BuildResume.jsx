@@ -1,8 +1,8 @@
 import React from "react";
 import { Link, useNavigate } from "react-router";
-import InterviewReportBackground from "../components/InterviewReportBackground";
+import InterviewReportBackground from "../../interview/components/InterviewReportBackground";
 import NavBar from "../../auth/components/NavBar";
-import { useInterview } from "../hooks/useInterview";
+import { useInterview } from "../../interview/hooks/useInterview";
 import { Code2, FileText, Sparkles, ArrowRight, FileCode2, LoaderCircle, CalendarDays } from "lucide-react";
 
 const BuildResume = ()=> {
