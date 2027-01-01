@@ -5,11 +5,7 @@ import { FileText, Download, RefreshCw, Sparkles, ArrowLeft, LoaderCircle, Alert
 import NavBar from "../../auth/components/NavBar";
 import InterviewReportBackground from "../../interview/components/InterviewReportBackground";
 
-import {
-    generateResume,
-    compileOldResume,
-    getResumeStatus
-} from "../services/resume.api";
+import { generateResume, compileOldResume, getResumeStatus } from "../services/resume.api";
 
 const Resume = () => {
 
@@ -21,7 +17,6 @@ const Resume = () => {
     const [pdfUrl, setPdfUrl] = useState(null);
     const [error, setError] = useState("");
 
-    // Check whether a saved resume exists
     useEffect(() => {
         const checkResume = async () => {
             try {
@@ -36,7 +31,6 @@ const Resume = () => {
         checkResume();
     }, [reportId]);
 
-    // Clean up old PDF URLs
     useEffect(() => {
         return () => {
             if (pdfUrl) {
@@ -45,17 +39,13 @@ const Resume = () => {
         };
     }, [pdfUrl]);
 
-    // Generate a new PDF or compile the saved one
     const handleResumeAction = async (action) => {
         try {
             setLoading(action);
             setError("");
 
-            const pdfBlob = action === "generate"
-                ? await generateResume(reportId)
-                : await compileOldResume(reportId);
+            const pdfBlob = action === "generate" ? await generateResume(reportId) : await compileOldResume(reportId);
 
-            // Convert PDF Blob into a browser-readable URL
             const newPdfUrl = URL.createObjectURL(pdfBlob);
 
             setPdfUrl(newPdfUrl);
@@ -69,7 +59,6 @@ const Resume = () => {
 
             let message = "Something went wrong while processing your resume.";
 
-            // Backend errors are JSON, but Axios receives them as Blob
             if (error.response?.data instanceof Blob) {
                 try {
                     const errorData = JSON.parse(
@@ -78,7 +67,7 @@ const Resume = () => {
 
                     message = errorData.message || message;
                 } catch {
-                    // Keep the default error message
+                    console.error("Resume error:", error);
                 }
             } else if (error.response?.data?.message) {
                 message = error.response.data.message;
@@ -106,37 +95,26 @@ const Resume = () => {
             <div className="fixed inset-0 pointer-events-none">
                 <InterviewReportBackground />
             </div>
-
-            <NavBar />
-
+            <div className="w-full flex justify-center">
+                <NavBar />
+            </div>
             <section className="relative z-10 mx-auto max-w-[1300px] px-5 pt-32 pb-12 sm:px-8">
 
-                {/* Header */}
                 <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
 
                     <div>
-                        <button
-                            onClick={() => navigate("/build-resume")}
-                            className="mb-4 flex items-center gap-2 text-sm text-gray-400 hover:text-white"
-                        >
+                        <button onClick={() => navigate("/build-resume")} className="mb-4 flex items-center gap-2 text-sm text-gray-400 hover:text-white" >
                             <ArrowLeft size={16} />
                             Back to Interview Reports
                         </button>
-
                         <h1 className="text-3xl font-bold sm:text-4xl">
                             Resume <span className="text-[#D552A3]">Preview</span>
                         </h1>
-
-                        <p className="mt-2 text-sm text-gray-400">
-                            Generate, compile and preview your ATS-friendly resume.
-                        </p>
+                        <p className="mt-2 text-sm text-gray-400"> Generate, compile and preview your ATS-friendly resume. </p>
                     </div>
 
                     {pdfUrl && (
-                        <button
-                            onClick={handleDownload}
-                            className="flex items-center gap-2 rounded-lg bg-[#A52BF0] px-5 py-3 text-sm font-semibold hover:bg-[#8e20d3]"
-                        >
+                        <button onClick={handleDownload} className="flex items-center gap-2 rounded-lg bg-[#A52BF0] px-5 py-3 text-sm font-semibold hover:bg-[#8e20d3]" >
                             <Download size={17} />
                             Download PDF
                         </button>
@@ -144,9 +122,7 @@ const Resume = () => {
 
                 </div>
 
-                {/* Resume Actions */}
                 <div className="mb-6 flex flex-wrap gap-3">
-
                     <button
                         onClick={() => handleResumeAction("generate")}
                         disabled={!!loading}

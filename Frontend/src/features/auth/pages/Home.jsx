@@ -54,8 +54,8 @@ const Home = () => {
                         </h2>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                        <div className="flex min-w-0 flex-col rounded-2xl border border-white/[0.08] bg-[#2b2b3b28] p-5 backdrop-blur-[5px] transition-all duration-300 hover:-translate-y-1 hover:border-[#A52BF0]/40 sm:p-6">
+                    <div className="grid grid-cols-1 gap-5 md:grid-cols-2 perspective-distant">
+                        <div className="flex min-w-0 flex-col rounded-2xl border border-white/[0.08] bg-[#2b2b3b28] p-5 backdrop-blur-[5px] transition-all duration-300 hover:-translate-y-1 hover:border-[#A52BF0]/40 hover:translate-z-[60px] sm:p-6">
                             <div className="flex items-start justify-between gap-3">
                                 <div className="flex items-center gap-3">
                                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#A52BF0]/20 bg-[#A52BF0]/10 text-[#C084FC]">
@@ -70,9 +70,6 @@ const Home = () => {
                                         </p>
                                     </div>
                                 </div>
-                                <span className="rounded-full bg-[#A52BF0]/15 px-3 py-1 text-[10px] font-semibold text-[#D8A4FF]">
-                                    Skill & Q&A Map
-                                </span>
                             </div>
 
                             <p className="mt-5 text-[13px] leading-5 text-[#C0BEC9]">
@@ -84,12 +81,8 @@ const Home = () => {
 
                             <div className="mt-4 rounded-xl border border-white/[0.09] bg-[#101015] p-3">
                                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2 font-mono text-[10px]">
-                                    <span className="text-[#C7C3D4]">
-                                        Full-Stack MERN · Fit Score
-                                    </span>
-                                    <span className="text-emerald-400">
-                                        88% Match
-                                    </span>
+                                    <span className="text-[#C7C3D4]"> Full-Stack MERN · Fit Score </span>
+                                    <span className="text-emerald-400"> 88% Match </span>
                                 </div>
                                 <div className="mt-3 grid grid-cols-3 gap-2">
                                     <div>
@@ -119,7 +112,7 @@ const Home = () => {
                             </div>
                         </div>
 
-                        <div className="flex min-w-0 flex-col rounded-2xl border border-white/[0.08] bg-[#2b2b3b28] p-5 backdrop-blur-[5px] transition-all duration-300 hover:-translate-y-1 hover:border-[#D552A3]/40 sm:p-6">
+                        <div className="flex min-w-0 flex-col rounded-2xl border border-white/[0.08] bg-[#2b2b3b28] p-5 backdrop-blur-[5px] transition-all duration-300 hover:-translate-y-1 hover:border-[#D552A3]/40 hover:translate-z-[60px] sm:p-6">
                             <div className="flex items-start justify-between gap-3">
                                 <div className="flex items-center gap-3">
                                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#D552A3]/20 bg-[#D552A3]/10 text-[#FF6082]">
@@ -130,7 +123,6 @@ const Home = () => {
                                         <p className="mt-0.5 text-[11px] font-medium text-[#FF82A0]">LaTeX Generator & PDF</p>
                                     </div>
                                 </div>
-                                <span className="rounded-full bg-[#D552A3]/15 px-3 py-1 text-[10px] font-semibold text-[#FF9BB2]">LaTeX → PDF</span>
                             </div>
                             <p className="mt-5 text-[13px] leading-5 text-[#C0BEC9]">
                                 Generates clean, ATS-optimized LaTeX source code

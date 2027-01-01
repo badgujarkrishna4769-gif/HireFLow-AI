@@ -152,17 +152,10 @@ const InterviewReportBackground = () => {
             />
             <div
                 className="h-screen w-screen backdrop-blur-[5px] grid absolute top-0 left-0 z-20 overflow-hidden"
-                style={{
-                    gap: `${gap}px`,
-                    gridTemplateColumns: `repeat(${columns}, ${tileSize}px)`,
-                    gridAutoRows: `${tileSize}px`,
-                }}
+                style={{ gap: `${gap}px`, gridTemplateColumns: `repeat(${columns}, ${tileSize}px)`, gridAutoRows: `${tileSize}px`}}
             >
                 {Array.from({ length: tileCount }, (_, i) => (
-                    <div
-                        key={i}
-                        className="tile bg-[#0e0c11e1]"
-                    />
+                    <div key={i} className="tile bg-[#0e0c11e1]"/>
                 ))}
             </div>
         </>

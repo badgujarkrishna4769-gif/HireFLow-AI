@@ -8,8 +8,7 @@ const NavBar = () => {
     const { loading, user, handleLogout } = useAuth();
     const [menuOpen, setMenuOpen] = useState(false);
 
-    const navButton =
-        "group flex items-center justify-center gap-2 px-1 py-2 text-sm sm:text-base font-medium text-[#a7a7a7] hover:text-[#bf57ff] transition-all duration-150 ease-in-out  whitespace-nowrap relative";
+    const navButton = "group flex items-center justify-center gap-2 px-1 py-2 text-sm sm:text-base font-medium text-[#a7a7a7] hover:text-[#bf57ff] transition-all duration-150 ease-in-out  whitespace-nowrap relative";
 
     const navLinks = [
         { name: "Home", path: "/", icon: Home },
@@ -35,8 +34,9 @@ const NavBar = () => {
                 />
             )}
             <nav className={`navbar fixed top-[20px] z-99 flex min-h-[65px] w-[90vw] items-center justify-between bg-[#2222223a] backdrop-blur-[5px] rounded-full px-4 py-3 sm:px-6 lg:px-[2vw]`}>
-                <Link to="/" className="h-[48px] shrink-0 ">
-                <img src="/assets/Logo.png" className="h-full w-auto object-contain" alt="HireFlow AI"/>
+                <Link to="/" className="h-[48px] shrink-0 h-full font-bold">
+                    {/* <img src="/assets/Logo.png" className="h-full w-auto object-contain" alt="HireFlow AI"/> */}
+                    <span className="text-2xl">HireFlow <span className="text-[#d900f6]">AI</span></span>
                 </Link>
 
                 {!loading && (

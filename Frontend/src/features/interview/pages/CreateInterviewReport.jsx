@@ -59,7 +59,7 @@ const CreateInterviewReport = () => {
 
             <NavBar />
             {/* Main Container */}
-            <div className="relative bg-[#2118325a] backdrop-blur-[8px] w-full max-w-[1000px] min-w-0 border border-[#D552A3] rounded-xl sm:rounded-2xl flex flex-col z-30 py-6 px-4 sm:py-8 sm:px-6 md:px-8">
+            <div className="relative bg-[#2118325a] backdrop-blur-[8px] w-full max-w-[1000px] min-w-0 border border-[#2d2d2d] rounded-xl sm:rounded-2xl flex flex-col z-30 py-6 px-4 sm:py-8 sm:px-6 md:px-8">
 
                 <div className="heading w-full self-center flex flex-col items-center mb-7 sm:mb-9 pb-5 border-b border-b-[#7F5D99]">
 
@@ -256,19 +256,19 @@ const CreateInterviewReport = () => {
 
             {
                 reports.length > 0 && (
-                    <div className="generated-reports relative bg-[#2118325a] backdrop-blur-[8px] flex flex-col gap-[1rem] w-full max-w-[1000px] min-w-0 border border-[#D552A3] rounded-xl sm:rounded-2xl z-30 mt-[20px] p-[2rem]">
+                    <div className="generated-reports relative bg-[#2118325a] backdrop-blur-[8px] flex flex-col gap-[1rem] w-full max-w-[1000px] min-w-0 border border-[#2d2d2d] rounded-xl sm:rounded-2xl z-30 mt-[20px] p-[2rem]">
                         <h1 className="generated-report-heading flex items-center gap-[1rem] text-[1.3rem] leading-tight border-b border-[#7F5D99] pb-[1rem] shrink-0">
                             <FileText />
                             Previously generated reports.
                         </h1>
 
                         <div className="report-list w-full min-w-0 overflow-x-auto scrollbar-thin scrollbar-thumb-black overflow-y-hidden pl-[20px]">
-                            <div className=" flex w-max gap-5 px-1 py-2">
+                            <div className=" flex w-max gap-5 px-1 py-2 perspective-distant">
                 
                                 {reports.map((report) => (
                                     <div
                                         key={report._id}
-                                        className="report group flex h-[150px] w-[280px] shrink-0 cursor-pointer flex-col justify-between rounded-xl border border-[#e92e6d] bg-[#2f1142] p-5 text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#b32252] hover:bg-[#311144]"
+                                        className="report group flex h-[150px] w-[280px] shrink-0 cursor-pointer flex-col justify-between rounded-xl border border-[#2d2d2d] bg-[#2f1142] p-5 text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#b32252] hover:bg-[#311144] hover:translate-z-[60px]"
                                         onClick={() => navigate(`/interview-report/${report._id}`)}
                                     >
                                         <div className="flex flex-col gap-2">
@@ -285,12 +285,8 @@ const CreateInterviewReport = () => {
                                             </span>
                                         </div>
                                         <div className="flex items-center justify-between">
-                                            <span className="text-sm text-white/50">
-                                                Match Score
-                                            </span>
-                                            <span className="text-xl font-bold text-[#e92e6d]">
-                                                {report.matchScore}%
-                                            </span>
+                                            <span className="text-sm text-white/50">Match Score</span>
+                                            <span className="text-xl font-bold text-[#e92e6d]">{report.matchScore}%</span>
                                         </div>
                                     </div>
                                 ))}

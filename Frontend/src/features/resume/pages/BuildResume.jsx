@@ -75,7 +75,7 @@ const BuildResume = ()=> {
                             </div>
                         ) : reports?.length > 0 ? (
                             reports.map((report) => (
-                                <div key={report._id} className="rounded-xl border border-[#B33CFF]/20 bg-[#500071] p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_rgba(165,43,240,0.15)] sm:p-5">
+                                <div key={report._id} className="rounded-xl border border-[#B33CFF]/20 bg-[#500071] p-4 sm:p-5">
                                     <div className="flex items-start justify-between gap-3">
                                         <h3 className="min-w-0 text-[1.2rem] font-semibold leading-5 text-white sm:text-[1.6rem]">{report.title || "Interview Report"}</h3>
                                         <FileText size={17} className="shrink-0 text-white/80"/>
